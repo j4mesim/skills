@@ -12,6 +12,7 @@ Language-neutral. TypeScript mechanics: `typescript-style`; Go: `golang-style`.
 
 - One object holds every getter (`env.postgresURL()`, `env.proxyURL()`, ...).
 - **Each core takes an interface with only the getters it uses** (`interface { postgresURL() }`), so its dependencies are explicit, tests pass a tiny fake, and nothing else is ever read on its behalf.
+- **Wrap the accepted `Config` in a slice-local `configType` for stricter domain bounds.** The app-wide `env` module only parses generic types (`time.Duration`, URL, enum); when a slice needs tighter invariants (e.g. a TTL bounded to `[MinKeyTTL, MaxKeyTTL]`, or `rotationWindow < keyTTL`), embed the `Config` interface in an unexported `configType` constructed inside `NewCore`, override only the getters with slice-specific bounds, and let `core.go` read trusted values without repeating sanity checks. Why: keeps app-wide env parsing general and keeps domain range/sign checks out of core methods.
 - Getters are passed in (dependency injection); a core never reads the process environment itself. All raw environment access lives in the one env module.
 
 ## Required, optional, and never defaulted
