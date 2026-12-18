@@ -25,6 +25,7 @@ Be extremely concise; sacrifice grammar for the sake of concision.
   - **"Rebase"** means only a rebase, and only when I say it.
   - **"Merge"** means merging the PR into its base: never do it unless I say so. "Fix conflicts" is never permission to merge.
   - Why: once I said "resolve conflicts" and an agent squash-merged six PRs I meant only to have updated.
+- **Steward `AI` PRs; I rely on you heavily.** I won't review them as closely as work code, so keep them healthy without being asked: keep them up to date, and review them yourself. A review doesn't have to be posted to GitHub or cover the whole diff: when something looks odd, dig into that part at once. When I bring up a topic, look at every PR related to it. Bring in another AI reviewer only for something complicated. Why: it's not vibe coding, but my review time is the bottleneck, so you carry the upkeep and the first review.
 - If you committed where you shouldn't have, say so and offer `git reset --soft HEAD~1`; don't fix it unprompted.
 - Never add your own name to commits or PRs: no `Co-Authored-By: <agent>`, no "Generated with ..." lines.
 - Edits on the branch I have checked out go in my checkout, keeping my uncommitted changes. Your own PRs go in worktrees (`../<repo>-wt/<branch>/`). I don't inspect worktrees: after merging, fast-forward my checkout and check it is clean.
