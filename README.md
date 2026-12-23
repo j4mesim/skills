@@ -1,5 +1,7 @@
 # skills
 
+[![CI](https://github.com/j4mesim/skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/j4mesim/skills/actions/workflows/ci.yml?query=branch%3Amain)
+
 Portable engineering style, rules, and agent skills (language style, architecture, infrastructure, review workflow). Intended to be public — no personal machines, private paths, or company-specific details.
 
 ## Layout
@@ -11,3 +13,15 @@ Portable engineering style, rules, and agent skills (language style, architectur
 
 All actual content lives in `kb/`. `agents/skills/` and `agents/rules/` exist only to trigger loading the right topic at the right
 time.
+
+## Checking references
+
+```sh
+uv run scripts/check_references.py
+```
+
+- Needs [uv](https://docs.astral.sh/uv/). CI runs the same command on every PR.
+- Fails on a broken symlink, Markdown link, heading link, file name, skill name or quoted section name, and on a skill or
+  rule that points at nothing.
+- Doesn't check web links, or paths that describe other repos (`k8s/templates/`).
+- A new hyphenated name in backticks must be a skill, or be listed in the script's `NOT_SKILLS`.

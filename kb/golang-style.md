@@ -144,7 +144,7 @@ Conventions for my Go repos. A repo's own `STYLE.md` / `AGENTS.md` wins where it
 
 ## Database
 
-The design (queries in the repo, handle as an argument, opt-in nested transactions, commit hooks, schema conventions) is language- and engine-neutral: the `database` skill (SQL details in its `sql.md`). Go specifics:
+The design (queries in the repo, handle as an argument, opt-in nested transactions, commit hooks, schema conventions) is language- and engine-neutral: the `database` skill (SQL details in its [sql.md](database/sql.md)). Go specifics:
 
 - **sqlc:** SQL in `internal/feature/<feature>/db/<table>.sql`; sqlc generates package `db` beside it. The repo calls `db.New(postgresClient)` and converts rows with `rowToObject`. No SQL strings in Go.
 - **Handles:** `postgres.Client`, `postgres.ClientTx`, `postgres.ClientPool` (the shared library's `db/postgres`). Their `Exec`/`Query`/`QueryRow` are sqlc's `DBTX`, so `db.New` takes any handle.
@@ -165,4 +165,4 @@ The design (queries in the repo, handle as an argument, opt-in nested transactio
 
 ## Stacked PRs
 
-Squash the base PR, retarget the child to main, then update it: merge main into the child (a merge commit, no force-push; see "Words for branch work" in `agents/AGENTS.md`). Rebase (`git rebase --onto origin/main <old-base>`) only when asked.
+Squash the base PR, retarget the child to main, then update it: merge main into the child (a merge commit, no force-push; see "Words for branch work" in `AGENTS.md`). Rebase (`git rebase --onto origin/main <old-base>`) only when asked.
