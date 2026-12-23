@@ -11,7 +11,7 @@ Read with the `database` skill; this adds what's specific to SQL.
 
 - **Always `select *` on reads and `returning *` on writes**, with named arguments (`@name`): queries stay general and return whole rows instead of hand-picked column projections rewritten per caller.
 - **Prefer multi-row queries (`:many`) over single-row (`:one`) in SQL** — use `unnest(...)` for inserts and `= any(@ids::uuid[])` for selects/updates even when the app currently passes one row. Why: one general SQL query handles both single-row and batch calls without duplicating single- vs bulk-query pairs later.
-- **No default `order by` on unbounded reads:** only sort in SQL when the query's semantics depend on order (e.g. `limit`/top-K, pagination). Otherwise sort in the application layer using a helper on the slice's `Object` (see `database/SKILL.md`).
+- **No default `order by` on unbounded reads:** only sort in SQL when the query's semantics depend on order (e.g. `limit`/top-K, pagination). Otherwise sort in the application layer using a helper on the slice's `Object` (see [index.md](index.md#where-data-access-lives)).
 - **Separate focused queries (`SelectByService`, `SelectByName`, `SelectAll`) over one catch-all `SelectBy` with optional `coalesce(cardinality(...), 0) = 0 or ...` filters.** Why: separate queries guarantee Postgres uses the exact primary/unique index without `or`-branch planner traps, and keep `sqlc` call sites explicit.
 - A query is named after its SQL verb (`SelectOne`, `Upsert`, `Delete`), and the repo method wrapping it has the same name. Above the repo, an `Upsert` is exposed as `Put`.
 - `GetOne` returns one; `Get` / `GetBy<X>` return many, in cores and repos. At the API edge, RPC methods may say `List...` (the usual RPC convention) or `Get...`.
