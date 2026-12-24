@@ -5,6 +5,14 @@
 
 Portable engineering style, rules, and agent skills (language style, architecture, infrastructure, review workflow). Intended to be public — no personal machines, private paths, or company-specific details.
 
+## Limitations
+
+- **One person's preferences**, not a standard. Expect to disagree with some of it.
+- **Written with AI agents**, and not every line has been reviewed.
+- **MongoDB and Redis** notes are largely unreviewed.
+- **Go and architecture get most of the detail.** Other languages and tools get much less.
+- **CI checks that references resolve**, not that the advice is right or that an agent follows it.
+
 ## Layout
 
 - **`AGENTS.md`** — portable working rules (communication, git & pull requests, working preferences).
