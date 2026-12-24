@@ -1,5 +1,6 @@
 # skills
 
+[![license](https://img.shields.io/github/license/j4mesim/skills.svg)](LICENSE)
 [![CI](https://github.com/j4mesim/skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/j4mesim/skills/actions/workflows/ci.yml?query=branch%3Amain)
 
 Portable engineering style, rules, and agent skills (language style, architecture, infrastructure, review workflow). Intended to be public — no personal machines, private paths, or company-specific details.
