@@ -36,3 +36,15 @@ Each reviewer gets the same neutral brief and nothing that tilts it toward a con
   I did about it: fixed, or left for me with a reason.
 - **Fix, don't spin up more agents for small findings.** Fixes follow the repo's ownership rules (my checkout stays
   uncommitted unless I said otherwise).
+
+## Merge gate
+
+Default policy for AI-assisted review and merge readiness:
+
+- **Clear Pareto improvements** — strictly better with no downside and no product-vision trade-off (correctness fixes,
+  missing webhook or edge-case handlers, obvious broken or unframed layouts with clear before/after proof) — can move
+  fast once reviewed clean and green, whenever I've authorized merging that track.
+- **Anything touching product vision, taste, or trade-offs** — copy, UX direction, pricing/billing presentation, or
+  workflow changes — always waits for my explicit sign-off first.
+- **Ongoing refactor PRs** stay open as drafts (or unreviewed) until I say they're ready to merge clean, so they don't
+  burn CI or review passes mid-refactor.
