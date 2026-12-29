@@ -1,5 +1,6 @@
 # skills
 
+[![release](https://img.shields.io/github/v/release/j4mesim/skills.svg)](https://github.com/j4mesim/skills/releases)
 [![license](https://img.shields.io/github/license/j4mesim/skills.svg)](LICENSE)
 [![CI](https://github.com/j4mesim/skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/j4mesim/skills/actions/workflows/ci.yml?query=branch%3Amain)
 
