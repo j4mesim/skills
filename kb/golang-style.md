@@ -74,7 +74,7 @@ Conventions for my Go repos. A repo's own `STYLE.md` / `AGENTS.md` wins where it
   ```
   Name the local after what the items are (`checks`), and spread it into a variadic with `...`.
 - **Use a shared `RWShared[T]` primitive over raw `sync.RWMutex` + field pairs** for shared cached/mutable values, so locking stays encapsulated in one tested primitive instead of per-struct lock/unlock helpers.
-- **No tiny single-use helpers.** Do one-off work inline. Extract only what is reused, or what names a real concept.
+- **No tiny single-use helpers.** Do one-off work inline. A private helper needs reuse or real multi-step work (e.g. at least two calls in sequence) — never extract a single-call passthrough whose only job is wrapping one call's error.
 - **Map slices with the shared library's `transform` helpers**, not hand-written convert-and-append loops.
   - Use `Map`, `MapPtr` or `FallibleMapPtr` to match the converter's shape.
   - Use `FallibleMapPtrDeref(rows, rowToObject)` for a `func(*I) (*O, error)` converter.
@@ -118,7 +118,7 @@ Conventions for my Go repos. A repo's own `STYLE.md` / `AGENTS.md` wins where it
   - Every remote error carries `errutils.ErrUpstream`.
   - A core that turns a dependency's answer into a caller meaning returns its own sentinel without `%w`-wrapping the dependency's error.
 - **Wrap by default — including same-package private/inner helpers; keep `errutils.AlreadyWrapped` rare.** Every error return (whether from another package or an unexported helper like `c.load(...)`) should check and wrap with operation context (`fmt.Errorf("<operation and key inputs>: %w", err)` — e.g. the command/resource/target) rather than writing a bare `return err` or tail-returning `return helper(...)`. `wrapcheck` only flags cross-package returns, so bare returns from private helpers silently drop the caller's step from the error chain. Reserve `errutils.AlreadyWrapped(err)` strictly for thin boundary pass-throughs (such as a single-call CLI entrypoint or adapter) where adding another layer would only repeat the exact message already returned.
-- **Wrap with what the failing call did, not what the enclosing function is for.** Inside `checkNextBill`, a failing `c.stripeCore.GetSubscriptionOne(...)` wraps as `"error getting one subscription from stripe core: %w"`, while the caller of `checkNextBill` wraps its error as `"error checking for a next bill: %w"`. Why: each layer adds its own step to the chain so the resulting error reads as a call stack from high-level intent down to the failing call instead of repeating or hiding which call failed.
+- **Wrap with what the failing call did, not what the enclosing function is for.** Inside `planNextMonth`, a failing `c.stripeCore.GetSubscriptionOne(...)` wraps as `"error getting one subscription from stripe core: %w"`, while the caller of `planNextMonth` wraps its error as `"error planning next month credit: %w"`. Why: each layer adds its own step to the chain so the resulting error reads as a call stack from high-level intent down to the failing call instead of repeating or hiding which call failed.
 
 - **Check order in a method:**
   1. the receiver's dependencies (`c.backblazeClient == nil`)
